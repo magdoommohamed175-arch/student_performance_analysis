@@ -157,6 +157,7 @@ plt.title("Correlation Between Subject Scores")
 plt.tight_layout()
 plt.savefig("outputs/correlation_heatmap.png")
 plt.show()
+plt.close()
 
 
 top_10=df.sort_values(by='average_score', ascending=False).head(10)
@@ -254,6 +255,7 @@ for subject in subjects:
     print("Students below 40%:", len(below_pass))
     print("Percentage:", round(len(below_pass) / len(df) * 100, 2), "%")
 
+
 for factor in factors:
 
     pass_rates = df.groupby(factor)["pass_status"].apply(
@@ -271,7 +273,12 @@ for factor in factors:
 
     plt.tight_layout()
 
-    filename = factor.replace(" ", "_")
-    plt.savefig("outputs/" + filename + "_pass_rate.png")
+    filename = factor.replace("/", "_").replace(" ", "_")
+
+    filepath = os.path.join("outputs", filename + "_pass_rate.png")
+
+    plt.savefig(filepath)
 
     plt.close()
+
+    print("Saved:", filepath)
